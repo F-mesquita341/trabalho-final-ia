@@ -258,28 +258,37 @@ Pré-requisito: ambiente Python já configurado (ver `requirements.txt`).
 Neste projeto usamos um virtualenv em `venv/`.
 
 ```bash
-# 1) (opcional) criar/ativar o ambiente e instalar dependências
+# --- Ambiente (uma vez) ---
 python -m venv venv
-venv\Scripts\activate          # Windows
+venv\Scripts\activate                # Windows
 pip install -r requirements.txt
 
-# 2) Treinar a MLP pela linha de comando
+# --- Etapa 1: MLP do zero (NumPy) ---
 python -m src.train --epochs 25 --lr 0.02 --lr-decay 0.97 --hidden 512,256 --activation relu
+#   demonstração: notebooks/etapa1.ipynb
 
-# 3) Ou abrir o notebook com a demonstração completa
-jupyter lab notebooks/etapa1.ipynb
+# --- Etapa 2: validação em PyTorch + pipeline 224 ---
+#   demonstrada no notebook: notebooks/etapa2.ipynb
+#   (equivalência NumPy x PyTorch + transforms/DataLoaders 224)
 
-# 4) Etapa 3 — preparar dados 224 (uma vez) e rodar os experimentos
+# --- Dados 224 nativos (uma vez; usados pelas Etapas 3 e 5) ---
 python -c "from src.torch_data import prepare_native_mmap; prepare_native_mmap()"
-python -m src.experiments            # treina tudo (~3-4 h na RTX 4070)
-python -m src.experiments --dry      # validação rápida em subconjuntos
 
-# 5) Etapa 5 — treinar o modelo final e avaliar no teste (uma única vez)
+# --- Etapa 3: CNNs, ViT e transfer learning ---
+python -m src.experiments            # treina/compara todos os modelos (~3-4 h na RTX 4070)
+python -m src.experiments --dry      # validação rápida em subconjuntos
+#   análise: notebooks/etapa3.ipynb
+
+# --- Etapa 4: explicabilidade (XAI) ---
+#   demonstrada no notebook: notebooks/etapa4.ipynb
+#   (Feature Maps, Grad-CAM e Attention Rollout)
+
+# --- Etapa 5: modelo final + avaliação no teste (uma única vez) ---
 python -m src.final_model            # treino + avaliação no teste com TTA
 python -m src.final_model --dry      # validação rápida em subconjuntos
+#   análise: notebooks/etapa5.ipynb
 
-# Os notebooks de demonstração (etapa1..5.ipynb) já vêm executados; para
-# reabri-los: jupyter lab notebooks/
+# Obs.: os notebooks etapa1..5.ipynb já vêm executados; reabra com: jupyter lab notebooks/
 ```
 
 O treino salva (em `checkpoints/`):
