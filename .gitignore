@@ -1,0 +1,31 @@
+# Ambiente virtual
+venv/
+.venv/
+
+# Configuracoes locais do Claude Code / IDE (nao versionar)
+.claude/
+
+# Dataset (baixado automaticamente via medmnist; ~206 MB)
+data/
+*.npz
+# Versionamos os checkpoints pequenos (.npz); os pesos grandes (.pt) ficam fora.
+# (comentario em linha propria: o .gitignore NAO aceita comentario inline)
+!checkpoints/*.npz
+
+# Caches Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Logs/arquivos temporarios (prefixo _ em checkpoints/)
+checkpoints/_*.log
+checkpoints/_*.py
+
+# Pesos treinados da Etapa 3 (grandes; GitHub rejeita >100 MB).
+# Reproduzíveis com `python -m src.experiments`. Os CSVs de resultados (pequenos)
+# permanecem versionados para o notebook de análise.
+checkpoints/*.pt
+
+# Sistema
+.DS_Store
+Thumbs.db

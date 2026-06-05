@@ -1,0 +1,24 @@
+# Trabalho Final IA - dependencias
+# Etapa 1 (Redes Neurais do Zero) usa apenas NumPy para a rede; os demais
+# pacotes sao para carregar os dados (medmnist), visualizar (matplotlib) e
+# rodar o notebook. PyTorch entra a partir da Etapa 2.
+
+# --- Nucleo da Etapa 1 ---
+numpy==2.4.6
+medmnist==3.0.2          # dataset PathMNIST (puxa Pillow, scikit-image, torch)
+matplotlib==3.10.9       # visualizacoes (curvas, imagens, matriz de confusao)
+scikit-learn==1.8.0      # metricas auxiliares no relatorio (opcional)
+tqdm==4.67.3
+
+# --- Ambiente de notebook ---
+jupyter==1.1.1
+jupyterlab==4.5.7
+
+# --- Frameworks (usados a partir da Etapa 2) ---
+# IMPORTANTE: para usar a GPU (CUDA), instale a build cu126 a partir do indice
+# oficial do PyTorch (a 4070 e CUDA 12.6 sao compativeis):
+#   pip install --index-url https://download.pytorch.org/whl/cu126 \
+#       torch==2.12.0+cu126 torchvision==0.27.0+cu126
+# Sem GPU, use as builds de CPU normais (torch==2.12.0).
+torch==2.12.0+cu126
+torchvision==0.27.0+cu126

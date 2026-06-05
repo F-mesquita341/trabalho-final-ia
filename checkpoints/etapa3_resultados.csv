@@ -1,0 +1,16 @@
+model,family,mode,optimizer,lr,epochs,best_val_acc,best_epoch,final_val_acc,total_time_s,peak_vram_mb,n_params,n_trainable,label
+cnn_autoral,CNN autoral,do_zero,sgd,0.01,5,0.9774,5,0.9774,356.8,3499.0,1175529,1175529,cnn_sgd_lr1e-02
+cnn_autoral,CNN autoral,do_zero,sgd,0.001,5,0.9666,5,0.9666,325.7,3501.0,1175529,1175529,cnn_sgd_lr1e-03
+cnn_autoral,CNN autoral,do_zero,sgd,0.0001,5,0.8268,5,0.8268,323.6,3501.0,1175529,1175529,cnn_sgd_lr1e-04
+cnn_autoral,CNN autoral,do_zero,adamw,0.01,5,0.9504,5,0.9504,329.2,3506.0,1175529,1175529,cnn_adamw_lr1e-02
+cnn_autoral,CNN autoral,do_zero,adamw,0.001,5,0.9804,5,0.9804,328.9,3506.0,1175529,1175529,cnn_adamw_lr1e-03
+cnn_autoral,CNN autoral,do_zero,adamw,0.0001,5,0.974,5,0.974,326.4,3506.0,1175529,1175529,cnn_adamw_lr1e-04
+cnn_autoral,CNN autoral,do_zero,adamw,0.001,12,0.9967,12,0.9967,4434.0,3489.0,1175529,1175529,cnn_autoral_final
+resnet50,ResNet (CNN),feature_extraction,adamw,0.001,20,0.9732,20,0.9732,403.5,128.0,23526473,18441,resnet50_fe
+resnet50,ResNet (CNN),fine_tuning,adamw,0.0001,4,0.999,4,0.999,2056.8,3238.0,23526473,23526473,resnet50_ft
+efficientnet_b0,EfficientNet (CNN),feature_extraction,adamw,0.001,20,0.9738,20,0.9738,379.6,44.0,4019077,11529,efficientnet_b0_fe
+efficientnet_b0,EfficientNet (CNN),fine_tuning,adamw,0.0001,4,0.9986,4,0.9986,1566.1,2987.0,4019077,4019077,efficientnet_b0_ft
+mobilenet_v3_large,MobileNet (CNN),feature_extraction,adamw,0.001,20,0.9707,20,0.9707,342.7,37.0,2980601,8649,mobilenet_v3_large_fe
+mobilenet_v3_large,MobileNet (CNN),fine_tuning,adamw,0.0001,4,0.9957,4,0.9957,1359.3,1535.0,2980601,2980601,mobilenet_v3_large_ft
+vit_b_16,Vision Transformer,feature_extraction,adamw,0.001,20,0.9811,18,0.9809,470.8,369.0,85805577,6921,vit_b_16_fe
+vit_b_16,Vision Transformer,fine_tuning,adamw,0.0001,4,0.9953,4,0.9953,3411.5,3580.0,85805577,85805577,vit_b_16_ft

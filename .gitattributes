@@ -1,0 +1,2 @@
+# Normaliza quebras de linha: armazena LF no repositorio (multiplataforma).
+* text=auto eol=lf
